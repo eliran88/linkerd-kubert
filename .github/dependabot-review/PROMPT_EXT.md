@@ -3,10 +3,12 @@
 
 ## Critical paths in this repo
 
-kubert is a library published to crates.io and used by the Linkerd control
-plane. A dependency whose types appear in kubert's public API is part of
-kubert's API: a breaking update to it is a breaking change for every crate that
-depends on kubert, even when this repository builds and tests cleanly.
+kubert is a library used by the Linkerd control plane. This fork is not
+published to crates.io: releases are git tags (see `RELEASE.md`), and linkerd2
+depends on it as a git dependency in its root `Cargo.toml`. A dependency whose
+types appear in kubert's public API is part of kubert's API: a breaking update
+to it is a breaking change for every crate that depends on kubert, even when
+this repository builds and tests cleanly.
 
 - **Kubernetes client.** `kube`, `kube-client`, `kube-core`, `kube-runtime`,
   and `k8s-openapi` are pinned in the root `Cargo.toml` workspace dependencies
